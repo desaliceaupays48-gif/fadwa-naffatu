@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boutique Tasses — Moderne & Responsive</title>
+  <meta name="description" content="Boutique en ligne pour vendre des tasses — template HTML/CSS/JS, multilingue (FR/EN/AR), panier, responsive." />
+  <style>
+    /* Palette : teal / coral / graphite */
+    :root{--bg:#f6fbfb;--card:#ffffff;--accent:#0ea5a3;--accent-2:#fb6f6f;--muted:#6b7280;--glass:rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#ffffff);margin:0;color:#111}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(14,165,163,0.15)}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:12px;align-items:center}
+    button,select{border:0;padding:8px 12px;border-radius:8px;background:var(--card);box-shadow:0 2px 6px rgba(16,24,40,0.04);cursor:pointer}
+    .hero{padding:30px 6%;display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{flex:1}
+    .tag{display:inline-block;background:var(--accent);color:white;padding:6px 10px;border-radius:999px;font-size:13px}
+    h2{margin:12px 0 8px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+    .search{display:flex;gap:8px;margin-top:10px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6eef0}
+
+    /* Products */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:18px 6%}
+    .card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 8px 20px rgba(16,24,40,0.06);display:flex;flex-direction:column;gap:12px}
+    .thumb{height:180px;border-radius:10px;background-size:cover;background-position:center}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 12px;border-radius:10px;border:0;cursor:pointer}
+
+    /* Cart */
+    .cart-btn{position:relative}
+    .badge{position:absolute;top:-6px;right:-6px;background:var(--accent-2);color:white;padding:6px 8px;border-radius:999px;font-size:12px}
+    .cart-panel{position:fixed;right:20px;top:80px;width:360px;max-width:92vw;background:var(--card);border-radius:12px;box-shadow:0 20px 60px rgba(16,24,40,0.2);padding:12px;display:none;z-index:60}
+    .cart-panel.open{display:block}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9}
+    .cart-item img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+
+    /* Footer */
+    footer{padding:26px 6%;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:800px){.hero{flex-direction:column}.hero-right{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <h1>Boutique Tasses</h1>
+        <div class="muted">Tasses — Cadeaux — Livraison rapide</div>
+      </div>
+    </div>
+
+    <nav>
+      <select id="langSelect" aria-label="Choisir la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+      <button id="cartBtn" class="cart-btn">Panier <span id="cartCount" class="badge">0</span></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <span class="tag" id="tag">Dernières tasses</span>
+      <h2 id="headline">Tasses artisanales — cadeaux parfaits</h2>
+      <p class="lead" id="sub">Livraison dans tout le pays • Paiement sécurisé</p>
+      <div class="search">
+        <input id="searchInput" placeholder="Rechercher tasses, couleur, message..." />
+        <button id="searchBtn">Rechercher</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="tasse" style="width:100%;border-radius:12px;box-shadow:0 18px 50px rgba(14,165,163,0.08)"/>
+    </div>
+  </section>
+
+  <main>
+    <section class="grid" id="productsGrid">
+      <!-- Produit template injecté par JS -->
+    </section>
+  </main>
+
+  <div class="cart-panel" id="cartPanel" aria-hidden="true">
+    <h3 id="cartTitle">Votre panier</h3>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="muted">Total:</div>
+      <div id="cartTotal" style="font-weight:800">0 €</div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button id="checkoutBtn" class="btn">Commander</button>
+      <button id="clearCartBtn" style="background:transparent;border:1px solid #e6eef0">Vider</button>
+    </div>
+  </div>
+
+  <footer>
+    <div>© <span id="year"></span> Boutique Tasses — Tous droits réservés.</div>
+  </footer>
+
+  <script>
+    // --- Données produits (exemple) ---
+    const products = [
+      {id:1,name:{fr:'Tasse Minimaliste',en:'Minimalist Mug',ar:'كوب بسيط'},price:12.5,desc:{fr:'Porcelaine, 300ml',en:'Porcelain, 300ml',ar:'خزف 300 مل'},img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:2,name:{fr:'Tasse Message',en:'Message Mug',ar:'كوب برسالة'},price:15,desc:{fr:'Personnalisable',en:'Customizable',ar:'قابل للتخصيص'},img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:3,name:{fr:'Tasse Voyage',en:'Travel Mug',ar:'كوب سفري'},price:18,desc:{fr:'Isotherme 350ml',en:'Insulated 350ml',ar:'عازل 350 مل'},img:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:4,name:{fr:'Tasse Couleur',en:'Color Mug',ar:'كوب ملون'},price:11,desc:{fr:'Couleurs variées',en:'Multiple colors',ar:'ألوان متعددة'},img:'https://images.unsplash.com/photo-1541558610009-8f2f9d080f9b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'}
+    ];
+
+    // --- Traductions simple ---
+    const translations = {
+      fr:{search:'Rechercher',cart:'Panier',checkout:'Commander',empty:'Votre panier est vide',total:'Total',added:'Ajouté au panier',view:'Voir'},
+      en:{search:'Search',cart:'Cart',checkout:'Checkout',empty:'Your cart is empty',total:'Total',added:'Added to cart',view:'View'},
+      ar:{search:'بحث',cart:'السلة',checkout:'الدفع',empty:'سلة التسوق فارغة',total:'المجموع',added:'أضيف إلى السلة',view:'عرض'}
+    };
+
+    // --- Etat du panier ---
+    let cart = JSON.parse(localStorage.getItem('cart_v1')||'[]');
+
+    const productsGrid = document.getElementById('productsGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+    const cartBtn = document.getElementById('cartBtn');
+    const langSelect = document.getElementById('langSelect');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const yearSpan = document.getElementById('year');
+
+    yearSpan.textContent = new Date().getFullYear();
+
+    let currentLang = localStorage.getItem('site_lang') || 'fr';
+    langSelect.value = currentLang;
+
+    function t(key){ return translations[currentLang][key] ?? key }
+
+    function renderProducts(list){
+      productsGrid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');card.className='card';
+        card.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.img}')" aria-hidden="true"></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>${escapeHtml(p.name[currentLang]||p.name.fr)}</strong>
+              <div class="price">${formatPrice(p.price)}</div>
+            </div>
+            <div class="muted">${escapeHtml(p.desc[currentLang]||p.desc.fr)}</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" data-id="${p.id}">${t('added')}</button>
+            <button style="background:transparent;border:1px solid #e6eef0" data-view="${p.id}">${t('view')}</button>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+    }
+
+    function formatPrice(v){return (Math.round(v*100)/100).toLocaleString(currentLang,{style:'currency',currency: currentLang==='fr'?'EUR':'USD'})}
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m]})}
+
+    function updateCartCount(){
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      cartCount.textContent = count;
+    }
+
+    function openCart(){
+      renderCart();cartPanel.classList.add('open');cartPanel.setAttribute('aria-hidden','false');
+    }
+    function closeCart(){cartPanel.classList.remove('open');cartPanel.setAttribute('aria-hidden','true')}
+
+    function renderCart(){
+      cartItemsDiv.innerHTML = '';
+      if(cart.length===0){cartItemsDiv.innerHTML = `<div class="muted">${t('empty')}</div>`;cartTotalDiv.textContent = formatPrice(0);return}
+      let total = 0;
+      cart.forEach(item=>{
+        const p = products.find(x=>x.id===item.id);
+        total += p.price*item.qty;
+        const div = document.createElement('div');div.className='cart-item';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${escapeHtml(p.name[currentLang])}" />
+          <div style="flex:1">
+            <div><strong>${escapeHtml(p.name[currentLang])}</strong></div>
+            <div class="muted">${item.qty} x ${formatPrice(p.price)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button data-inc="${p.id}" style="padding:6px;border-radius:6px">+</button>
+            <button data-dec="${p.id}" style="padding:6px;border-radius:6px">-</button>
+          </div>
+        `;
+        cartItemsDiv.appendChild(div);
+      });
+      cartTotalDiv.textContent = formatPrice(total);
+    }
+
+    // --- Events ---
+    document.body.addEventListener('click',e=>{
+      if(e.target.matches('.btn') && e.target.dataset.id){ addToCart(Number(e.target.dataset.id)); }
+      if(e.target.matches('[data-view]')){ alert('Prévisualisation produit — utiliser le panneau admin pour voir plus.'); }
+      if(e.target.matches('[data-inc]')){ changeQty(Number(e.target.getAttribute('data-inc')),1); }
+      if(e.target.matches('[data-dec]')){ changeQty(Number(e.target.getAttribute('data-dec')),-1); }
+    });
+
+    cartBtn.addEventListener('click',()=>{cartPanel.classList.toggle('open')});
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{alert('Simulation de paiement — intégrer Stripe/PayPal côté serveur pour production.');});
+    document.getElementById('clearCartBtn').addEventListener('click',()=>{cart=[];saveCart();renderCart();updateCartCount();});
+
+    searchBtn.addEventListener('click',()=>{ const q = searchInput.value.trim().toLowerCase(); renderProducts(products.filter(p=>p.name.fr.toLowerCase().includes(q) || p.name.en.toLowerCase().includes(q) )); });
+
+    langSelect.addEventListener('change',(e)=>{ currentLang=e.target.value; localStorage.setItem('site_lang',currentLang); refreshText(); renderProducts(products); renderCart(); });
+
+    function changeQty(id,delta){ const idx = cart.findIndex(i=>i.id===id); if(idx===-1) return; cart[idx].qty += delta; if(cart[idx].qty<=0) cart.splice(idx,1); saveCart(); renderCart(); updateCartCount(); }
+
+    function addToCart(id){ const idx = cart.findIndex(i=>i.id===id); if(idx===-1) cart.push({id,qty:1}); else cart[idx].qty++; saveCart(); updateCartCount(); renderCart(); flashMessage(t('added')) }
+
+    function saveCart(){ localStorage.setItem('cart_v1',JSON.stringify(cart)); }
+
+    function flashMessage(msg){ const n = document.createElement('div'); n.textContent=msg; n.style.position='fixed';n.style.left='50%';n.style.transform='translateX(-50%)';n.style.bottom='20px';n.style.background='rgba(0,0,0,0.8)';n.style.color='white';n.style.padding='10px 14px';n.style.borderRadius='10px';n.style.zIndex=999; document.body.appendChild(n); setTimeout(()=>n.remove(),1300); }
+
+    function refreshText(){ document.getElementById('tag').textContent = {fr:'Dernières tasses',en:'New mugs',ar:'أحدث الأكواب'}[currentLang]; document.getElementById('headline').textContent = {fr:'Tasses artisanales — cadeaux parfaits',en:'Handmade mugs — perfect gifts',ar:'أكواب يدوية - هدايا مثالية'}[currentLang]; document.getElementById('sub').textContent = {fr:'Livraison dans tout le pays • Paiement sécurisé',en:'Delivery nationwide • Secure payment',ar:'توصيل في جميع أنحاء البلد • دفع آمن'}[currentLang]; document.getElementById('searchBtn').textContent = t('search'); document.getElementById('cartTitle').textContent = t('cart'); document.getElementById('checkoutBtn').textContent = t('checkout'); }
+
+    // --- Init ---
+    renderProducts(products);
+    updateCartCount();
+    renderCart();
+    refreshText();
+
+    // Accessibility: close cart with ESC
+    window.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCart(); });
+  </script>
+
+</body>
+</html>
